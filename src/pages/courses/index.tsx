@@ -108,7 +108,7 @@ export default function Courses() {
               ).toFixed(2)
             : "N/A";
 
-    const levelOrder = ["Master", "Exchange", "Bachelor", "Prep"];
+    const levelOrder = ["Visiting", "Master", "Exchange", "Bachelor", "Prep"];
 
     const getCategoryColor = (category: CourseCategory): string => {
         const colors: Record<CourseCategory, string> = {
@@ -136,6 +136,7 @@ export default function Courses() {
 
     const getLevelColor = (level: string): string => {
         const colors: Record<string, string> = {
+            Visiting: "bg-rose-700 text-white",
             Master: "bg-purple-600 text-white",
             Bachelor: "bg-blue-600 text-white",
             Exchange: "bg-green-600 text-white",
@@ -294,7 +295,9 @@ export default function Courses() {
                                 <CardTitle className="flex items-center gap-3">
                                     <Badge className={getLevelColor(level)}>{level}</Badge>
                                     <span className="text-lg">
-                                        {level === "Exchange"
+                                        {level === "Visiting"
+                                            ? "Visiting Research Stay (MIT)"
+                                            : level === "Exchange"
                                             ? "Exchange Year (École Polytechnique de Paris)"
                                             : level === "Prep"
                                             ? "Preparatory Year (CMS)"
@@ -326,8 +329,12 @@ export default function Courses() {
                                                         <span>{course.institution}</span>
                                                         <span>•</span>
                                                         <span>{course.year}</span>
-                                                        <span>•</span>
-                                                        <span>{course.credits} ECTS</span>
+                                                        {course.credits > 0 && (
+                                                            <>
+                                                                <span>•</span>
+                                                                <span>{course.credits} ECTS</span>
+                                                            </>
+                                                        )}
                                                         {course.grade && (
                                                             <>
                                                                 <span>•</span>

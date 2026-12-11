@@ -37,6 +37,25 @@ export type Project = {
 
 export const ProjectsData: Project[] = [
     {
+        slug: "brain-tracer-evaluation",
+        title: "A Novel Tool for Brain Tracer Evaluation",
+        course: "MAS.881 Principles of Neuroengineering (MIT)",
+        timeline: "2026",
+        summary: "Design of a tissue chip that compares candidate brain tracers side by side, to check which one moves and clears like the molecule it stands in for before in vivo experiments.",
+        description:
+            "Team design project for Ed Boyden's Principles of Neuroengineering course at MIT. Studies of waste clearance in the brain rely on tracers added to cerebrospinal fluid (CSF), on the assumption that the tracer travels like the fluid or molecule of interest. We designed a 3D microfluidic hydrogel platform to test that assumption: a channel shaped after the human Sylvian fissure, cast in a collagen I and hyaluronic acid gel seeded with astrocytes and microglia, perfused with artificial CSF and imaged from above by fluorescence. The work is a design proposal with a staged validation plan; the chip has not been built yet.",
+        highlights: [
+            "Derived the channel geometry from a human MRI slice of the left Sylvian fissure and turned it into a 32 x 40 mm CAD cartridge and printable mold.",
+            "Set operating specifications from human data: 0.5-1.5 µL/min steady perfusion and a 27.4 µL/min peak-to-peak pulsatile test matching a measured 1.90 mm/s CSF velocity swing near the M2 segment.",
+            "Specified the bench setup: syringe pump, inlet pressure sensing, overhead fluorescence camera and indexed outlet sampling, timed by a microcontroller.",
+            "Proposed a living insert of 2.0 mg/mL collagen I and 2.0 mg/mL hyaluronic acid with a 4:1 astrocyte-to-microglia co-culture to capture glial uptake.",
+            "Laid out a four-stage development plan, from cell-free transport checks to side-by-side tracer comparison, with the platform's limitations stated.",
+        ],
+        tags: ["Bio-MedTech", "Mechanical Design"],
+        resources: [
+        ],
+    },
+    {
         slug: "genome-firewall",
         title: "Genome Firewall: AI Defense Against Antibiotic-Resistant Superbugs",
         course: "Hack-Nation 6th Global AI Hackathon - OpenAI Challenge Track",

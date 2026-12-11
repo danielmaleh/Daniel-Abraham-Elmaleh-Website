@@ -8,7 +8,7 @@ export type Course = {
   grade?: number;
   language: "EN" | "FR" | "FR_EN";
   category: CourseCategory;
-  level: "Prep" | "Bachelor" | "Master" | "Exchange";
+  level: "Prep" | "Bachelor" | "Master" | "Exchange" | "Visiting";
   professor?: string;
   description?: string;
   project?: string;
@@ -35,6 +35,34 @@ export type CourseCategory =
   | "Exchange";
 
 export const CoursesData: Course[] = [
+  // ===================== MIT VISITING RESEARCH STAY =====================
+  {
+    code: "MAS.881",
+    name: "Principles of Neuroengineering",
+    institution: "MIT",
+    year: "2026",
+    semester: "Fall",
+    credits: 0,
+    language: "EN",
+    category: "Bio & MedTech",
+    level: "Visiting",
+    professor: "Prof. Edward S. Boyden",
+    description: "Design principles for technologies that observe and alter brain structure and function.",
+    project: "A Novel Tool for Brain Tracer Evaluation",
+  },
+  {
+    code: "MAS.S62",
+    name: "AI for AI: Self-Evolving AI",
+    institution: "MIT",
+    year: "2026",
+    semester: "Fall",
+    credits: 0,
+    language: "EN",
+    category: "AI & Machine Learning",
+    level: "Visiting",
+    professor: "Prof. Paul Liang",
+    description: "Attended as a listener. Context engineering, LLM optimizers, agent harnesses, multi-agent systems and continual learning.",
+  },
   // ===================== MASTER COURSES =====================
   {
     code: "PHYS-501",
@@ -977,7 +1005,7 @@ export const courseCategories: CourseCategory[] = [
 ];
 
 // Helper to get unique institutions
-export const institutions = ["EPFL", "École Polytechnique de Paris"];
+export const institutions = ["EPFL", "École Polytechnique de Paris", "MIT"];
 
 // Helper to get levels
-export const levels = ["Master", "Bachelor", "Exchange", "Prep"];
+export const levels = ["Visiting", "Master", "Bachelor", "Exchange", "Prep"];
